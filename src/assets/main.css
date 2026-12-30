@@ -42,8 +42,10 @@
   --accent-soft: rgba(125, 255, 255, 0.08);
 
   --header-h: 3.25rem;
-  /* Height of a stuck section heading (see SectionHeading.vue). */
-  --heading-h: 2.875rem;
+  /* Space between the header and a stuck section title. */
+  --heading-gap: 1.25rem;
+  /* Height of a stuck section heading, gap included (see SectionHeading.vue). */
+  --heading-h: calc(2.875rem + var(--heading-gap));
   color-scheme: dark;
 }
 
@@ -66,7 +68,7 @@ body {
 
 @media (min-width: 768px) {
   body { font-size: 15px; }
-  :root { --heading-h: 4.5rem; }
+  :root { --heading-h: calc(4.5rem + var(--heading-gap)); }
 }
 
 ::selection {

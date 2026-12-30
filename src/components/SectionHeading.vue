@@ -18,6 +18,7 @@ defineProps<{ title: string; intro?: string }>()
   top: var(--header-h);
   z-index: 20;
   height: var(--heading-h);
+  padding-top: var(--heading-gap);
   display: flex;
   align-items: center;
   line-height: 1;

@@ -1,6 +1,9 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-/** Tracks which section id is currently in the middle band of the viewport. */
+/**
+ * Tracks which section id is at a band in the upper part of the viewport. High
+ * enough that a short section still counts when its title is at the top.
+ */
 export function useActiveSection(ids: string[]) {
   const active = ref<string | null>(null)
   let observer: IntersectionObserver | null = null
@@ -12,7 +15,7 @@ export function useActiveSection(ids: string[]) {
           if (entry.isIntersecting) active.value = entry.target.id
         }
       },
-      { rootMargin: '-45% 0px -50% 0px' }
+      { rootMargin: '-25% 0px -70% 0px' }
     )
     ids.forEach((id) => {
       const el = document.getElementById(id)
