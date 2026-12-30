@@ -24,6 +24,7 @@ collections:
           - { name: handle, label: "Window title (e.g. sam.os)", widget: string }
           - { name: headline, label: Headline, widget: string }
           - { name: intro, label: "About (hero text)", widget: text }
+          - { name: news, label: "News (hero text)", widget: text, required: false, hint: "Leave empty to hide it." }
           - { name: email, label: Email, widget: string }
           - { name: scholar, label: "Google Scholar URL", widget: string, required: false, hint: "Shown as a button in the header." }
           - name: links

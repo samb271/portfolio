@@ -38,6 +38,7 @@ function outputs(texts: string[]): Seg[] {
 const timeline = {
   cmdAbout: command('cat about.txt'),
   about: outputs([site.intro])[0],
+  news: site.news ? { cmd: command('cat news.txt'), out: outputs([site.news])[0] } : null,
 }
 const TOTAL = cursor
 
@@ -101,8 +102,28 @@ onBeforeUnmount(() => clearInterval(tick))
         <div class="mt-4">
           <p :class="{ invisible: !started(timeline.cmdAbout) }"><span class="text-mute">$</span> <TypeText text="cat about.txt" :count="count(timeline.cmdAbout)" :caret="caret(timeline.cmdAbout)" /></p>
           <p class="max-w-2xl text-dim"><TypeText :text="site.intro" :count="count(timeline.about)" /></p>
+          <template v-if="timeline.news && site.news">
+            <p :class="['mt-4', { invisible: !started(timeline.news.cmd) }]"><span class="text-mute">$</span> <TypeText text="cat news.txt" :count="count(timeline.news.cmd)" :caret="caret(timeline.news.cmd)" /></p>
+            <p class="news-pulse max-w-2xl"><TypeText :text="site.news" :count="count(timeline.news.out)" /></p>
+          </template>
         </div>
       </div>
     </ShellWindow>
   </section>
 </template>
+
+<style scoped>
+/* Text color swings between the regular gray and the accent, like a sine LFO:
+   1.6s each way, with an easing that makes the back-and-forth a sine wave. */
+.news-pulse {
+  color: var(--accent);
+  animation: news-pulse 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+@keyframes news-pulse {
+  from { color: var(--text-dim); }
+  to { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-pulse { animation: none; }
+}
+</style>

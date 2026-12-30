@@ -1,7 +1,9 @@
 name: Samuel Barbeau
 handle: sam.os
 headline: PhD student in machine learning and software engineer.
-intro: Hi! I'm Sam, a PhD student in machine learning at ÉTS Montréal, supervised by Christian Desrosiers and Nicolas Thome. I work on world models and language-conditioned planning, and hold a bachelor's in software engineering from ÉTS.
+intro: Working on world models and language-conditioned planning, supervised by Christian Desrosiers and Nicolas Thome.
+# Latest news in the home box; remove the line to hide it.
+news: LAGO got accepted at ICLR 2027!
 email: samuelpbarbeau@gmail.com
 # Google Scholar profile URL; the header button appears once this is set.
 scholar: https://scholar.google.com/citations?user=P9Kmq3cAAAAJ

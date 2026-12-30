@@ -11,6 +11,7 @@ export interface Site {
   handle: string
   headline: string
   intro: string
+  news?: string
   email: string
   scholar?: string
   links: Link[]
