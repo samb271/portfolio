@@ -35,13 +35,13 @@ function bibtex(p: Publication) {
   if (p.bibtex) return p.bibtex.trim()
   const first = clean(p.authors[0] ?? 'anon').split(' ').pop()!.toLowerCase()
   const word = p.title.split(/[^A-Za-z0-9]+/).find((w) => w.length > 2)?.toLowerCase() ?? ''
+  const kind = p.arxiv && p.tag.toLowerCase() === 'preprint' ? 'article' : 'inproceedings'
   const fields: [string, string][] = [
     ['title', p.title],
     ['author', p.authors.map(clean).join(' and ')],
-    p.arxiv ? ['journal', `arXiv preprint arXiv:${p.arxiv}`] : ['booktitle', p.venue],
+    kind === 'article' ? ['journal', `arXiv preprint arXiv:${p.arxiv}`] : ['booktitle', p.venue],
     ['year', year(p)],
   ]
-  const kind = p.arxiv && p.tag.toLowerCase() === 'preprint' ? 'article' : 'inproceedings'
   return `@${kind}{${first}${year(p)}${word},\n${fields.map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`
 }
 
